@@ -1,17 +1,18 @@
-const readLine = require("readline-sync");
-
 const randomNumber = Math.floor(Math.random() * 10) + 1;
-let intentos = 1;
-do {
-    input = readLine.question("¡Advina el número aleatorio entre 1 y 10! ");
+let intentos = 0;
+let acierto = false;
 
-    if (isNaN(input)) {
-        console.log("El valor introducido no es un numero");
-    } else if (randomNumber != input) {
-         intentos++;
-         input = readLine.question("Has fallado :( ¡Vuelve a intentarlo! ");
+while (!acierto) {
+    const num = pedirNumero("Adivina el número entre 1-10: ");
+    if (num === null) continue;
+
+    intentos++;
+
+    if (num === randomNumber) {
+        acierto = true;
+    } else {
+        console.log("¡Error! Vuelve a intentaralo");
     }
+}
 
-} while (isNaN(input) || input != randomNumber);
-
-console.log("¡Correcto! ¡Lo has conseguido " + (intentos == 1 ? "a la primera!" : "en " + intentos + " intentos"));
+console.log("¡Correcto! has acerado en "+ intentos + " intentos");
